@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#100b13"><title>NOVELIA · Deine Geschichtenwelt</title><link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css"></head>
+<body>
+<header class="top"><div class="brand"><span class="mark">N</span><span>NOVELIA</span></div><button class="profile" id="profileOpen">V</button></header>
+<main>
+  <section id="home" class="screen">
+    <p class="eyebrow">DEINE WELT. DEINE GESCHICHTE.</p>
+    <h1>Willkommen bei <i>NOVELIA</i></h1>
+    <p class="sub">Tauche ein. Entscheide selbst. Erlebe Geschichten auf deine Weise.</p>
+    <div class="homeFeature">
+      <div class="featureCopy"><p class="eyebrow">NOVELIA ORIGINALS · 16+</p><h2>Die letzte <i>Nachricht</i></h2><p>Manche Geheimnisse warten nicht darauf, gefunden zu werden.</p><button class="primary" id="openStory">Geschichte öffnen ↗</button></div>
+      <div class="featureArt"><span>01:43</span><small>BERLIN · EINE NACHT, DIE ALLES VERÄNDERT</small></div>
+    </div>
+    <div class="sectionHead"><h2>Für dich ausgewählt</h2><button class="textButton" id="seeAll">Alle ansehen</button></div>
+    <div class="miniCard"><span class="tag">NEU · INTERAKTIV</span><b>Deine Entscheidungen verändern die Geschichte.</b><p>Erlebe Kapitel, Nachrichten und Begegnungen aus deiner Perspektive.</p><button class="secondary" id="homeDiscover">Geschichten entdecken</button></div>
+    <div class="sectionHead"><h2>Deine Lesewelt</h2></div>
+    <div class="quickGrid"><button class="quick" data-go="live">◉<b>Live Stories</b><small>Chat-Szenen und Charaktere</small></button><button class="quick" data-go="library">▤<b>Bibliothek</b><small>Deine gespeicherten Stories</small></button></div>
+  </section>
+
+  <section id="discover" class="screen hidden">
+    <p class="eyebrow">FINDE DEINE NÄCHSTE WELT</p><h1>Geschichten <i>entdecken</i></h1><p class="sub">Stöbere durch neue Welten. Vielleicht wartet deine nächste Lieblingsgeschichte schon hier.</p>
+    <label class="storySearchLabel"><span>⌕</span><input id="storySearch" type="search" placeholder="Titel, Genre oder Stichwort suchen …" aria-label="Geschichten suchen"></label>
+    <div class="discoverMeta"><b id="discoverCount">4 Geschichten</b><span>Deine NOVELIA-Auswahl</span></div>
+    <div class="chips" id="genreFilters"><button class="chip active" data-genre="Alle">Alle</button><button class="chip" data-genre="Romance">Romance</button><button class="chip" data-genre="Dark Romance">Dark Romance</button><button class="chip" data-genre="Mystery">Mystery</button><button class="chip" data-genre="Thriller">Thriller</button><button class="chip" data-genre="Fantasy">Fantasy</button></div>
+    <div class="discoverList" id="discoverList">
+      <article class="storyTile featuredTile" data-title="Die letzte Nachricht" data-genre="Mystery" data-search="dark romance mystery berlin geheimnis adrian noah nachricht">
+        <div class="tileArt tileLast"><span>01:43</span><small>EINE NACHT, DIE ALLES VERÄNDERT</small></div><div class="tileBody"><div class="tileMeta"><span class="tag">NOVELIA ORIGINALS</span><span>16+ · MYSTERY</span></div><h2>Die letzte <i>Nachricht</i></h2><p>Eine Rückkehr nach Berlin. Eine Nachricht um 01:43 Uhr. Und zwei Männer, die mehr wissen, als sie sagen.</p><div class="tileBottom"><span class="available"><i></i> Jetzt lesbar</span><button class="primary" id="discoverOpen">Geschichte öffnen</button></div></div>
+      </article>
+      <article class="storyTile" data-title="Zwischen zwei Welten" data-genre="Fantasy" data-search="fantasy magie königreich geheimnis portal">
+        <div class="tileArt tileWorld"><span>ZWISCHEN ZWEI WELTEN</span><small>WENN MAGIE DICH FINDET</small></div><div class="tileBody"><div class="tileMeta"><span class="tag">IN ENTWICKLUNG</span><span>FANTASY</span></div><h2>Zwischen zwei Welten</h2><p>Ein verborgenes Königreich. Eine Macht, die in dir erwacht. Und eine Entscheidung, die alles verändern könnte.</p><div class="tileBottom"><span class="soon">Demnächst bei NOVELIA</span><span class="lockLabel">Bald verfügbar</span></div></div>
+      </article>
+      <article class="storyTile" data-title="Sommer ohne Regeln" data-genre="Romance" data-search="romance sommer liebe urlaub geheimnis">
+        <div class="tileArt tileSummer"><span>SOMMER OHNE REGELN</span><small>MANCHES BEGINNT MIT EINEM BLICK</small></div><div class="tileBody"><div class="tileMeta"><span class="tag">IN ENTWICKLUNG</span><span>ROMANCE</span></div><h2>Sommer ohne Regeln</h2><p>Drei Monate am Meer. Ein Neuanfang. Und jemand, der deinen sorgfältig geplanten Sommer durcheinanderbringt.</p><div class="tileBottom"><span class="soon">Demnächst bei NOVELIA</span><span class="lockLabel">Bald verfügbar</span></div></div>
+      </article>
+      <article class="storyTile" data-title="Die Stille danach" data-genre="Thriller" data-search="thriller suspense verschwinden geheimnis nacht">
+        <div class="tileArt tileSilence"><span>DIE STILLE DANACH</span><small>NICHT JEDES VERSCHWINDEN IST ZUFALL</small></div><div class="tileBody"><div class="tileMeta"><span class="tag">IN ENTWICKLUNG</span><span>THRILLER</span></div><h2>Die Stille danach</h2><p>Nach einer Party fehlt eine Person. Alle erinnern sich an etwas anderes. Und du hast die letzte Nachricht erhalten.</p><div class="tileBottom"><span class="soon">Demnächst bei NOVELIA</span><span class="lockLabel">Bald verfügbar</span></div></div>
+      </article>
+    </div>
+    <p class="emptySearch hidden" id="emptySearch">Keine Geschichten gefunden. Versuch einen anderen Titel oder ein anderes Genre.</p>
+    <div class="miniCard coming"><span class="tag">DEINE NOVELIA-WELT</span><b>Jede Geschichte hat ihre eigene Besetzung.</b><p>Deine selbst gestaltete Figur passt sich der jeweiligen Geschichte an. Andere Storys bekommen andere Charaktere, Looks und Bildwelten.</p></div>
+  </section>
+
+  <section id="live" class="screen hidden">
+    <p class="eyebrow">NOVELIA · LIVE STORIES</p><h1>Charaktere zum <i>Erleben</i></h1>
+    <p class="sub">Entdecke Geschichten im Nachrichtenstil und lerne die Figuren Schritt für Schritt kennen.</p>
+    <div class="liveFeature"><div class="livePortraits"><img src="assets/adrian-reference.jpg" alt="Adrian Vale"><img src="assets/noah-reference.jpg" alt="Noah Bennett"></div><div class="liveCopy"><span class="tag">VORSCHAU</span><h2>Die letzte Nachricht</h2><p>Adrian und Noah haben beide etwas zu verbergen. In der Geschichte begegnest du ihnen in Dialogen und Nachrichtenszenen.</p><button class="primary" id="liveStoryOpen">Geschichte öffnen</button></div></div>
+    <div class="miniCard"><span class="tag">WEITERENTWICKLUNG</span><b>Live-Chat-Erlebnisse</b><p>In den Story-Dialogen kannst du Adrian und Noah jetzt als große Porträts direkt vor dir sehen und ihre Sätze über die Sprachausgabe deines Geräts anhören.</p></div>
+  </section>
+
+  <section id="library" class="screen hidden">
+    <p class="eyebrow">DEIN PLATZ FÜR GESCHICHTEN</p><h1>Meine <i>Bibliothek</i></h1>
+    <p class="sub">Hier kannst du weiterlesen, wo du aufgehört hast.</p>
+    <div class="libraryShelf">
+      <div class="librarySectionTitle"><b>Weiterschauen & weiterlesen</b><span id="libraryCount">1 Geschichte</span></div>
+      <article class="libraryItem">
+        <div class="libraryThumb"></div>
+        <div class="libraryDetails">
+          <span class="tag">NOVELIA ORIGINALS · 16+</span>
+          <b>Die letzte Nachricht</b>
+          <small id="libraryStatus">Noch nicht begonnen</small>
+          <div class="libraryProgress"><span id="libraryProgressBar"></span></div>
+          <small id="libraryProgressText">Dein Fortschritt wartet auf dich.</small>
+          <div class="libraryActions"><button class="primary" id="libraryContinue">Jetzt lesen</button><button class="textButton" id="libraryRestart">Von vorn</button></div>
+        </div>
+      </article>
+      <div class="libraryNote" id="libraryNote">Dein Lesefortschritt wird auf diesem Gerät gespeichert. Öffne eine Geschichte, um sie hier wiederzufinden.</div>
+    </div>
+    <p class="tiny muted">Hinweis: In dieser Prototyp-Version werden Bibliothek und Lesefortschritt lokal in diesem Browser gespeichert. Eine Synchronisierung zwischen Geräten folgt später.</p>
+  </section>
+
+  <section id="community" class="screen hidden"><p class="eyebrow">NOVELIA COMMUNITY</p><h1>Geschichten verbinden.</h1><p class="sub">Ein Ort für Leserinnen, Leser und Menschen, die eigene Geschichten erzählen möchten.</p><div class="miniCard"><span class="tag">IN VORBEREITUNG</span><b>Dein Autor:innen-Studio</b><p>Schreibe eigene Geschichten, entwickle Figuren und teile deine Ideen. Die Community-Funktionen sind in diesem Prototyp noch nicht aktiv.</p></div><div class="miniCard"><b>Deine Meinung zählt</b><p>Welche Welt möchtest du als Nächstes entdecken? Romance, Mystery, Fantasy oder etwas ganz anderes?</p></div></section>
+
+  <section id="intro" class="screen hidden">
+    <button class="back" id="backHome">‹ <span>Zurück</span></button>
+    <p class="eyebrow">NOVELIA ORIGINALS · 16+</p><h1>Die letzte <i>Nachricht</i></h1><p class="sub">Manche Menschen begegnen dir zufällig. Andere warten schon viel länger auf dich, als du ahnst.</p>
+    <div class="cover"><div class="coverShade"></div><span>01:43</span><small>BERLIN · EINE NACHT, DIE ALLES VERÄNDERT</small></div>
+    <div class="introActions"><button class="primary" id="begin">Kapitel 1 beginnen</button><button class="secondary" id="continue">Fortsetzen</button></div>
+    <p class="tiny muted">Dein Fortschritt und deine Figur werden auf diesem Gerät gespeichert.</p>
+  </section>
+
+  <section id="reader" class="screen hidden">
+    <div class="readerHead"><button class="back" id="backHomeReader">‹</button><div><b>Die letzte Nachricht</b><small id="chapterLabel">Kapitel 1 · Der Fremde</small></div><span class="progressText" id="progressText">1/4</span></div>
+    <div class="progress"><span id="progressBar"></span></div><div class="bondPanel" aria-label="Deine Beziehungen"><div class="bondItem"><div><span>ADRIAN</span><b id="adrianBondText">35%</b></div><div class="bondTrack"><i id="adrianBondBar"></i></div></div><div class="bondItem"><div><span>NOAH</span><b id="noahBondText">35%</b></div><div class="bondTrack"><i id="noahBondBar"></i></div></div></div><div id="scene" class="scene"></div><div id="choices" class="choices"></div><div id="feedback" class="feedback hidden"></div>
+  </section>
+
+  <section id="profile" class="screen hidden"><p class="eyebrow">DEIN NOVELIA-ICH</p><h2>Gestalte deine Figur</h2><div class="profilePreview"><img id="previewImg" src="assets/heroine-reference.jpg" alt="Figur-Vorschau"><div><b id="previewName">Deine Hauptfigur</b><small>Deine Darstellung in dieser Geschichte</small></div></div><label>Name<input id="playerName" maxlength="24" placeholder="Dein Name"></label><label>Haarfarbe<select id="hair"><option>Dunkelbraun</option><option>Blond</option><option>Schwarz</option><option>Rot</option><option>Hellbraun</option></select></label><label>Augenfarbe<select id="eyes"><option>Blau</option><option>Grün</option><option>Grau</option><option>Haselnussbraun</option><option>Braun</option></select></label><label>Kleidungsstil<select id="style"><option>Elegant</option><option>Casual</option><option>Rockig</option><option>Romantisch</option></select></label><button class="primary full" id="saveProfile">Figur speichern</button><button class="secondary full" id="profileDone">Zurück</button><p class="tiny muted">Die Angaben werden lokal in deinem Browser gespeichert. Ein vollständiger visueller Avatar-Generator folgt später.</p></section>
+
+  <section id="end" class="screen hidden"><p class="eyebrow" id="endEyebrow">KAPITEL 1 · ENDE</p><h1 id="endTitle">Eine Tür. <i>Zwei Geheimnisse.</i></h1><p id="endingText" class="sub"></p><div class="endCard"><img src="assets/adrian-reference.jpg" alt="Adrian Vale"><div><b>Adrian Vale</b><small>„Du solltest mir jetzt zuhören. Es geht um deine Mutter.“</small></div></div><div class="endCard"><img src="assets/noah-reference.jpg" alt="Noah Bennett"><div><b>Noah Bennett</b><small>Eine ungelesene Nachricht wartet bereits.</small></div></div><button class="primary full hidden" id="nextChapter">Kapitel 2 beginnen</button><button class="primary full" id="restart">Kapitel erneut spielen</button><button class="secondary full" id="homeEnd">Zur NOVELIA-Startseite</button></section>
+</main>
+<nav><button class="active" id="navHome" data-screen="home">⌂<small>Start</small></button><button id="navDiscover" data-screen="discover">⌕<small>Entdecken</small></button><button id="navLive" data-screen="live">◉<small>Live</small></button><button id="navLibrary" data-screen="library">▤<small>Bibliothek</small></button><button id="navCommunity" data-screen="community">♧<small>Community</small></button><button id="navProfile" data-screen="profile">♙<small>Profil</small></button></nav>
+<script src="app.js"></script></body></html>
