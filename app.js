@@ -29,6 +29,34 @@ const chapter3=[
 {loc:'03:31 UHR · DIE LETZTE NACHRICHT',text:'Adrian ist gegangen. Du lehnst an der geschlossenen Tür, als dein Handy aufleuchtet. Unbekannte Nummer.\n\n„Du hast ihn geküsst. Oder wolltest es zumindest.“ Dein Herz schlägt schneller. Du tippst: „Wer bist du?“ Die Antwort kommt sofort: „Jemand, der weiß, was Adrian Vale wirklich getan hat.“ Dann wird ein Foto gesendet. Es zeigt Adrian und deine Mutter vor dem Backsteingebäude. Doch diesmal steht noch eine Frau mit dunklen Haaren neben ihnen.\n\nAuf der Rückseite steht: „Die erste Nacht war erst der Anfang.“ Eine letzte Nachricht erscheint: „Frag Adrian, warum er damals bei deiner Mutter war. Und frag ihn, warum er dich schon kannte, bevor du zurück nach Berlin gekommen bist.“',speaker:'UNBEKANNTE NUMMER',line:'„Deine Mutter hat denselben Fehler gemacht. Vertrau ihm nicht.“',who:'message',choices:[['Adrian sofort anrufen.','c3_adrian'],['Noah das Foto schicken.','c3_noahphoto'],['Das Foto sichern und der Nummer nicht antworten.','c3_save']]}
 ];
 
+
+function readSavedProgress(){
+ try{
+  const saved=JSON.parse(localStorage.getItem('novelia-progress')||'null');
+  if(!saved || typeof saved!=='object') return null;
+  const savedChapter=Math.min(3,Math.max(1,Number(saved.chapter)||1));
+  const starts={1:0,2:story.length,3:story.length+chapter2.length};
+  const lists={1:story,2:chapter2,3:chapter3};
+  const start=starts[savedChapter], end=start+lists[savedChapter].length-1;
+  let savedIndex=Number.isFinite(Number(saved.index))?Math.trunc(Number(saved.index)):start;
+  if(savedIndex>=0 && savedIndex<lists[savedChapter].length && savedChapter>1) savedIndex+=start;
+  savedIndex=Math.min(end,Math.max(start,savedIndex));
+  return {
+   chapter:savedChapter,index:savedIndex,
+   trust:Number(saved.trust)||0,adrian:Number(saved.adrian)||0,
+   adrianBond:Number.isFinite(Number(saved.adrianBond))?Number(saved.adrianBond):35,
+   noahBond:Number.isFinite(Number(saved.noahBond))?Number(saved.noahBond):35
+  };
+ }catch(e){return null;}
+}
+function restoreSavedProgress(){
+ const saved=readSavedProgress();
+ if(!saved) return false;
+ chapter=saved.chapter;index=saved.index;trust=saved.trust;adrian=saved.adrian;
+ adrianBond=saved.adrianBond;noahBond=saved.noahBond;transitionText='';
+ return true;
+}
+
 try{profile={...profile,...JSON.parse(localStorage.getItem('novelia-profile')||'{}')}}catch(e){}
 function updateProfile(){ $('playerName').value=profile.name;$('hair').value=profile.hair;$('eyes').value=profile.eyes;$('style').value=profile.style;$('previewName').textContent=profile.name||'Deine Hauptfigur';$('profileOpen').textContent=(profile.name||'V')[0].toUpperCase(); }
 function updateBonds(){
@@ -39,7 +67,13 @@ function updateBonds(){
 function render(){
  if('speechSynthesis' in window)window.speechSynthesis.cancel();
  updateBonds();
- const active=chapter===1?story:chapter===2?chapter2:chapter3;const offset=chapter===1?0:chapter===2?story.length:story.length+chapter2.length;const localIndex=index-offset;const s=active[localIndex];$('chapterLabel').textContent=chapter===1?'Kapitel 1 · Der Fremde':chapter===2?'Kapitel 2 · Der schwarze Umschlag':'Kapitel 3 · Die Frau aus seiner Vergangenheit';$('progressText').textContent=`${localIndex+1}/${active.length}`;$('progressBar').style.width=((localIndex+1)/active.length*100)+'%';
+ const active=chapter===1?story:chapter===2?chapter2:chapter3;
+ const offset=chapter===1?0:chapter===2?story.length:story.length+chapter2.length;
+ let localIndex=index-offset;
+ if(!Number.isInteger(localIndex)||localIndex<0||localIndex>=active.length){
+  localIndex=0;index=offset;save();
+ }
+ const s=active[localIndex];$('chapterLabel').textContent=chapter===1?'Kapitel 1 · Der Fremde':chapter===2?'Kapitel 2 · Der schwarze Umschlag':'Kapitel 3 · Die Frau aus seiner Vergangenheit';$('progressText').textContent=`${localIndex+1}/${active.length}`;$('progressBar').style.width=((localIndex+1)/active.length*100)+'%';
  const safe=t=>String(t||'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
  const normalizedText=String(s.text||'').replace(/\\n/g,'\n');
  const narration=(transitionText?`<p class="choiceReaction">${safe(transitionText)}</p>`:'')+safe(normalizedText).replace(/\n/g,'<br><br>');
@@ -134,8 +168,10 @@ function choose(n){
  transitionText=reactions[key]||'Du entscheidest dich, erst einmal abzuwarten.';
  $('feedback').classList.add('hidden');
  $('choices').classList.add('hidden');
- const finalIndex=story.length+chapter2.length+chapter3.length-1;
- if(index<finalIndex){
+ // Innerhalb eines Kapitels weiterblättern; Kapitelwechsel erfolgen
+ // ausschließlich über den Button auf der Kapitel-Endseite.
+ const localIndex=index-offset;
+ if(localIndex<active.length-1){
    index++;
    save();
    render();
@@ -149,19 +185,22 @@ function finish(){ $('endEyebrow').textContent=chapter===1?'KAPITEL 1 · ENDE':c
 function start(){chapter=1;index=0;trust=0;adrian=0;adrianBond=35;noahBond=35;transitionText='';save();render();show('reader')}
 function startChapter2(){chapter=2;index=story.length;transitionText='';save();render();show('reader')}
 function startChapter3(){chapter=3;index=story.length+chapter2.length;transitionText='';save();render();show('reader')}
-$('begin').onclick=start;$('nextChapter').onclick=()=>{if(chapter===1)startChapter2();else if(chapter===2)startChapter3();};$('continue').onclick=()=>{transitionText='';try{let p=JSON.parse(localStorage.getItem('novelia-progress'));chapter=p.chapter||1;index=Math.min(p.index||0,story.length+chapter2.length+chapter3.length-1);trust=p.trust||0;adrian=p.adrian||0;adrianBond=Number.isFinite(p.adrianBond)?p.adrianBond:35;noahBond=Number.isFinite(p.noahBond)?p.noahBond:35}catch(e){chapter=1;index=0}render();show('reader')};
+$('begin').onclick=start;$('nextChapter').onclick=()=>{if(chapter===1)startChapter2();else if(chapter===2)startChapter3();};$('continue').onclick=()=>{
+ if(restoreSavedProgress()){render();show('reader');}
+ else start();
+};
 $('backHome').onclick=()=>show('home');$('backHomeReader').onclick=()=>show('intro');$('restart').onclick=start;$('homeEnd').onclick=()=>show('home');
 $('profileOpen').onclick=()=>{updateProfile();show('profile')};$('navProfile').onclick=()=>{updateProfile();show('profile')};
 $('saveProfile').onclick=()=>{profile={name:$('playerName').value.trim()||'Alex',hair:$('hair').value,eyes:$('eyes').value,style:$('style').value};localStorage.setItem('novelia-profile',JSON.stringify(profile));updateProfile();alert('Deine Figur wurde auf diesem Gerät gespeichert.');};
 $('profileDone').onclick=()=>show('home');
 function updateLibraryStatus(){
  let p=null;try{p=JSON.parse(localStorage.getItem('novelia-progress')||'null')}catch(e){}
- const total=story.length+chapter2.length;
+ const total=story.length+chapter2.length+chapter3.length;
  const hasProgress=!!p;
  const currentChapter=p?.chapter||1;
  const currentIndex=Number.isFinite(p?.index)?p.index:0;
  const percent=hasProgress?Math.max(0,Math.min(100,Math.round(((currentIndex+1)/total)*100))):0;
- const chapterName=currentChapter===2?'Kapitel 2 · Der schwarze Umschlag':'Kapitel 1 · Der Fremde';
+ const chapterName=currentChapter===3?'Kapitel 3 · Die Frau aus seiner Vergangenheit':currentChapter===2?'Kapitel 2 · Der schwarze Umschlag':'Kapitel 1 · Der Fremde';
  $('libraryStatus').textContent=hasProgress?chapterName:'Noch nicht begonnen';
  $('libraryProgressBar').style.width=percent+'%';
  $('libraryProgressText').textContent=hasProgress?`${percent}% deines bisherigen Lesewegs`:'Dein Fortschritt wartet auf dich.';
@@ -174,12 +213,10 @@ $('liveStoryOpen').onclick=()=>show('intro');$('homeDiscover').onclick=$('seeAll
 // Home quick links now lead to distinct areas: Live Stories and Bibliothek.
 document.querySelectorAll('[data-go]').forEach(button=>button.addEventListener('click',()=>{const target=button.dataset.go;if(target==='library')updateLibraryStatus();show(target);}));
 function resumeStory(){
- transitionText='';
- try{let p=JSON.parse(localStorage.getItem('novelia-progress')||'null');if(p){chapter=p.chapter||1;index=Math.min(p.index||0,story.length+chapter2.length+chapter3.length-1);trust=p.trust||0;adrian=p.adrian||0;adrianBond=Number.isFinite(p.adrianBond)?p.adrianBond:35;noahBond=Number.isFinite(p.noahBond)?p.noahBond:35;}else{chapter=1;index=0;adrianBond=35;noahBond=35;}}
- catch(e){chapter=1;index=0;adrianBond=35;noahBond=35;}
+ if(!restoreSavedProgress()){show('intro');return;}
  render();show('reader');
 }
-$('libraryContinue').onclick=()=>{let p=null;try{p=JSON.parse(localStorage.getItem('novelia-progress')||'null')}catch(e){};if(p)resumeStory();else show('intro')};
+$('libraryContinue').onclick=()=>{if(readSavedProgress())resumeStory();else show('intro');};
 $('libraryRestart').onclick=()=>{if(confirm('Möchtest du „Die letzte Nachricht“ wirklich von vorn beginnen? Dein bisheriger Lesefortschritt wird ersetzt.'))start();};
 document.querySelectorAll('nav button[data-screen]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.screen;if(id==='profile')updateProfile();show(id)}));
 updateProfile();updateLibraryStatus();show('home');
